@@ -4,9 +4,16 @@
 
 ---
 
+## Live Demo
+
+**Deployed Application:** [https://online-assessment-three.vercel.app/](https://online-assessment-three.vercel.app/)
+
+---
+
 ## Quick Start
 
 ### Prerequisites
+
 - Node.js 18+
 - MongoDB 5.0+
 - npm or yarn
@@ -35,6 +42,7 @@ Visit: [http://localhost:3000](http://localhost:3000)
 ## Documentation
 
 ### Complete Guides
+
 For comprehensive documentation on setup, features, and usage, refer to:
 
 - **[COMPLETE_GUIDE.md](./COMPLETE_GUIDE.md)** - Full project documentation
@@ -44,6 +52,7 @@ For comprehensive documentation on setup, features, and usage, refer to:
 - **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)** - Common issues and solutions
 
 ### Quick Navigation
+
 - [Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -55,12 +64,14 @@ For comprehensive documentation on setup, features, and usage, refer to:
 ## Key Features
 
 ### For Candidates
+
 - Take online exams with automatic timer
 - Auto-submission when time expires
 - View results and performance analytics
 - Responsive design for all devices
 
 ### For Employers
+
 - Comprehensive dashboard for test management
 - Create and customize exams with multiple question types
 - Set time limits and passing scores
@@ -68,6 +79,7 @@ For comprehensive documentation on setup, features, and usage, refer to:
 - Bulk candidate import and management
 
 ### Platform Features
+
 - Secure authentication with JWT
 - Role-based access control (Candidate/Employer)
 - Responsive UI with Tailwind CSS and modern animations
@@ -79,17 +91,17 @@ For comprehensive documentation on setup, features, and usage, refer to:
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
-| **Backend** | Next.js API Routes, Node.js |
-| **Database** | MongoDB with Mongoose ODM |
-| **Authentication** | JWT + bcryptjs |
-| **State Management** | Zustand |
-| **Forms & Validation** | React Hook Form + Zod |
-| **HTTP Client** | Axios |
-| **Animation** | GSAP (GreenSock Animation Platform) |
-| **Build Tool** | Turbopack |
+| Layer                  | Technology                                       |
+| ---------------------- | ------------------------------------------------ |
+| **Frontend**           | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| **Backend**            | Next.js API Routes, Node.js                      |
+| **Database**           | MongoDB with Mongoose ODM                        |
+| **Authentication**     | JWT + bcryptjs                                   |
+| **State Management**   | Zustand                                          |
+| **Forms & Validation** | React Hook Form + Zod                            |
+| **HTTP Client**        | Axios                                            |
+| **Animation**          | GSAP (GreenSock Animation Platform)              |
+| **Build Tool**         | Turbopack                                        |
 
 ---
 
@@ -172,6 +184,7 @@ NODE_ENV=development
 ```
 
 ### Required Environment Variables
+
 - `MONGODB_URI` - MongoDB connection string
 - `JWT_SECRET` - Secret key for JWT signing
 - `NEXT_PUBLIC_API_URL` - Public API base URL
@@ -181,6 +194,7 @@ NODE_ENV=development
 ## Development Workflow
 
 ### Starting Development
+
 ```bash
 npm install
 npm run dev
@@ -189,11 +203,13 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Adding Dependencies
+
 ```bash
 npm install <package-name>
 ```
 
 ### Running Linter
+
 ```bash
 npm run lint
 ```
@@ -203,12 +219,14 @@ npm run lint
 ## Deployment
 
 ### Production Build
+
 ```bash
 npm run build
 npm start
 ```
 
 ### Recommended Hosting
+
 - **Vercel** - Optimized for Next.js
 - **AWS** - EC2, ECS, or Lambda
 - **DigitalOcean** - App Platform
@@ -221,6 +239,7 @@ npm start
 For common issues and solutions, see [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
 
 Common problems:
+
 - **MongoDB Connection Error** - Verify `MONGODB_URI` in `.env.local`
 - **Port 3000 Already in Use** - Change port with `PORT=3001 npm run dev`
 - **Build Errors** - Clear `.next` folder and rebuild: `rm -rf .next && npm run build`
@@ -251,6 +270,7 @@ Common problems:
 ## Support & Contributing
 
 For questions, issues, or contributions:
+
 1. Check [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
 2. Review [DEVELOPER_GUIDE.md](./DEVELOPER_GUIDE.md)
 3. Refer to [COMPLETE_GUIDE.md](./COMPLETE_GUIDE.md)
