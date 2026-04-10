@@ -268,6 +268,7 @@ export default function EmployerDashboard() {
                       onDelete={handleDeleteTest}
                       onManageQuestions={handleManageQuestions}
                       onViewCandidates={handleViewCandidates}
+                      deleteConfirmId={deleteConfirm}
                     />
                   ))}
                 </div>

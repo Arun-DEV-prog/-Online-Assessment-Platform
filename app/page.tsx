@@ -19,11 +19,11 @@ export default function Home() {
 
   useEffect(() => {
     // Animate feature cards on scroll
-    const featureCards = gsap.utils.toArray('.feature-card');
+    const featureCards = gsap.utils.toArray('.feature-card') as Element[];
     
     featureCards.forEach((card, idx) => {
       gsap.fromTo(
-        card,
+        card as unknown as gsap.TweenTarget,
         { opacity: 0, y: 50, scale: 0.9 },
         {
           opacity: 1,

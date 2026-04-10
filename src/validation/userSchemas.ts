@@ -11,7 +11,7 @@ export const registerSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
   confirmPassword: z.string(),
   role: z.enum(['user', 'employer'], {
-    errorMap: () => ({ message: 'Please select a valid role' }),
+    message: 'Please select a valid role',
   }).default('user'),
 }).refine(({ password, confirmPassword }) => password === confirmPassword, {
   message: "Passwords don't match",

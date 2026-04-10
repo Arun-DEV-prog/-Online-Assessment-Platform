@@ -8,7 +8,7 @@
 
 export const config = {
   // API Configuration
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api',
+  apiBaseUrl: process.env.NEXT_PUBLIC_API_URL || '/api',
   
   // Feature Flags
   enableDarkMode: true,

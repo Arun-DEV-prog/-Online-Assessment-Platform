@@ -7,6 +7,7 @@ import { FormField } from './FormField';
 import { SelectField } from './SelectField';
 import { TextAreaField } from './TextAreaField';
 import { Button } from '@/components/common';
+import { QuestionFormModal } from './QuestionFormModal';
 import axiosClient from '@/lib/axiosClient';
 
 const INITIAL_TEST_DATA: Partial<OnlineTest> = {
@@ -65,6 +66,9 @@ export function CreateTestForm({ initialData, onSubmit, onCancel }: CreateTestFo
   const [testId, setTestId] = useState<string | null>(initialData?._id as string || null);
   const [isSavingTest, setIsSavingTest] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [isQuestionModalOpen, setIsQuestionModalOpen] = useState(false);
+  const [selectedQuestion, setSelectedQuestion] = useState<QuestionData | null>(null);
+  const [selectedQuestionIndex, setSelectedQuestionIndex] = useState<number | null>(null);
 
   const {
     currentStep,
@@ -189,16 +193,66 @@ export function CreateTestForm({ initialData, onSubmit, onCancel }: CreateTestFo
     nextStep();
   };
 
+  const handleAddQuestion = () => {
+    setSelectedQuestion(null);
+    setSelectedQuestionIndex(null);
+    setIsQuestionModalOpen(true);
+  };
+
+  const handleEditQuestion = (index: number) => {
+    setSelectedQuestion(questions[index]);
+    setSelectedQuestionIndex(index);
+    setIsQuestionModalOpen(true);
+  };
+
+  const handleQuestionSubmit = async (questionData: Partial<QuestionData>) => {
+    try {
+      if (selectedQuestionIndex !== null) {
+        // Update existing question
+        const question = questions[selectedQuestionIndex];
+        if (question._id) {
+          await axiosClient.put(`/tests/${testId}/questions/${question._id}`, questionData);
+        }
+        const updatedQuestions = [...questions];
+        updatedQuestions[selectedQuestionIndex] = { ...question, ...questionData } as QuestionData;
+        setQuestions(updatedQuestions);
+      } else {
+        // Add new question
+        if (testId) {
+          const response = await axiosClient.post(`/tests/${testId}/questions`, questionData);
+          setQuestions([...questions, { ...questionData, _id: response.data.data._id } as QuestionData]);
+        } else {
+          setQuestions([...questions, questionData as QuestionData]);
+        }
+      }
+      setIsQuestionModalOpen(false);
+      setSelectedQuestion(null);
+      setSelectedQuestionIndex(null);
+    } catch (error) {
+      console.error('Error saving question:', error);
+      const message = error instanceof Error ? error.message : 'Failed to save question';
+      alert(message);
+    }
+  };
+
   const handleRemoveQuestion = async (index: number) => {
     const question = questions[index];
     try {
-      await axiosClient.delete(`/tests/${testId}/questions/${question._id}`);
+      if (question._id) {
+        await axiosClient.delete(`/tests/${testId}/questions/${question._id}`);
+      }
       setQuestions(questions.filter((_, i) => i !== index));
     } catch (error) {
       console.error('Error removing question:', error);
       const message = error instanceof Error ? error.message : 'Failed to remove question';
       alert(message);
     }
+  };
+
+  const handleQuestionModalClose = () => {
+    setIsQuestionModalOpen(false);
+    setSelectedQuestion(null);
+    setSelectedQuestionIndex(null);
   };
 
   return (
@@ -394,6 +448,21 @@ export function CreateTestForm({ initialData, onSubmit, onCancel }: CreateTestFo
                 error={validationErrors.scheduledEndTime}
               />
             </div>
+
+            <div className="pt-4 border-t border-gray-300 mt-6">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.isPublished || false}
+                  onChange={(e) => updateField('isPublished', e.target.checked)}
+                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <div>
+                  <span className="font-medium text-gray-900">Publish Test</span>
+                  <p className="text-sm text-gray-600">Published tests will be visible to candidates on their dashboard</p>
+                </div>
+              </label>
+            </div>
           </div>
         ) : (
           <div className="w-full">
@@ -454,12 +523,20 @@ export function CreateTestForm({ initialData, onSubmit, onCancel }: CreateTestFo
                     {/* Question Footer */}
                     <div className="border-t border-gray-300 px-6 py-4 flex items-center justify-between bg-gray-50">
                       <span className="text-xs text-gray-600">Marks: {question.marks}</span>
-                      <button
-                        onClick={() => handleRemoveQuestion(index)}
-                        className="text-red-600 hover:text-red-700 text-sm font-medium hover:underline"
-                      >
-                        Remove From Exam
-                      </button>
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => handleEditQuestion(index)}
+                          className="text-blue-600 hover:text-blue-700 text-sm font-medium hover:underline"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => handleRemoveQuestion(index)}
+                          className="text-red-600 hover:text-red-700 text-sm font-medium hover:underline"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))
@@ -476,10 +553,25 @@ export function CreateTestForm({ initialData, onSubmit, onCancel }: CreateTestFo
 
             {/* Add Question Button */}
             <div className="mt-8">
-              <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors">
-                Add Question
+              <button
+                onClick={handleAddQuestion}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors"
+              >
+                + Add Question
               </button>
             </div>
+
+            {/* Question Form Modal */}
+            <QuestionFormModal
+              isOpen={isQuestionModalOpen}
+              onClose={() => {
+                setIsQuestionModalOpen(false);
+                setSelectedQuestion(null);
+                setSelectedQuestionIndex(null);
+              }}
+              onSubmit={handleQuestionSubmit}
+              question={selectedQuestion as any}
+            />
           </div>
         )}
       </div>

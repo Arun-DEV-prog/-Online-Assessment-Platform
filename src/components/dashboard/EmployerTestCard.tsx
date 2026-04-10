@@ -1,5 +1,6 @@
 import { OnlineTest } from '@/types/test';
 import { Button } from '@/components/common';
+import { useState } from 'react';
 
 interface TestCardProps {
   test: OnlineTest;
@@ -7,11 +8,16 @@ interface TestCardProps {
   onEdit?: (test: OnlineTest) => void;
   onDelete?: (testId: string) => void;
   onManageQuestions?: (testId: string) => void;
+  deleteConfirmId?: string | null;
 }
 
 export function EmployerTestCard({
   test,
   onViewCandidates,
+  onEdit,
+  onDelete,
+  onManageQuestions,
+  deleteConfirmId,
 }: TestCardProps) {
   return (
     <div className="bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow overflow-hidden">
@@ -87,16 +93,67 @@ export function EmployerTestCard({
           </div>
         </div>
 
-        {/* Button */}
-        <div className="flex gap-2 pt-4">
+        {/* Status Badge */}
+        <div className="flex items-center gap-2 py-2 px-3 rounded-lg bg-gray-50 mb-4">
+          <div className={`w-2 h-2 rounded-full ${test.isPublished ? 'bg-green-600' : 'bg-gray-400'}`} />
+          <span className="text-sm font-medium text-gray-700">
+            {test.isPublished ? 'Published' : 'Draft'}
+          </span>
+        </div>
+
+        {/* Buttons */}
+        <div className="grid grid-cols-2 gap-2 pt-4">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onManageQuestions?.(test._id!)}
+          >
+            Questions
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onEdit?.(test)}
+          >
+            Edit
+          </Button>
           <Button
             variant="primary"
             size="sm"
             onClick={() => onViewCandidates?.(test._id!)}
-            className="flex-1"
+            className="col-span-2"
           >
-            View Candidates
+            View Candidates ({test.totalCandidates ?? 0})
           </Button>
+          {deleteConfirmId === test._id ? (
+            <>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => onDelete?.(test._id!)}
+                className="col-span-1 !text-red-600 hover:!bg-red-50"
+              >
+                Confirm
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled
+                className="col-span-1 !text-gray-600"
+              >
+                Cancel
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onDelete?.(test._id!)}
+              className="col-span-2 !text-red-600 hover:!bg-red-50"
+            >
+              Delete
+            </Button>
+          )}
         </div>
       </div>
     </div>

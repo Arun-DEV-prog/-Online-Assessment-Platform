@@ -8,6 +8,14 @@ import { SelectField } from './SelectField';
 import { TextAreaField } from './TextAreaField';
 import { Button } from '@/components/common';
 
+interface QuestionFormData {
+  questionText: string;
+  type: 'multiple-choice' | 'true-false' | 'short-answer';
+  options: QuestionOption[];
+  explanation: string;
+  marks: number;
+}
+
 interface QuestionOption {
   text: string;
   isCorrect: boolean;
@@ -40,15 +48,15 @@ const DEFAULT_FORM_DATA = {
 };
 
 export function QuestionFormModal({ isOpen, onClose, onSubmit, question }: QuestionFormModalProps) {
-  const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
+  const [formData, setFormData] = useState<QuestionFormData>(DEFAULT_FORM_DATA);
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (question) {
       setFormData({
-        questionText: question.questionText,
-        type: question.type,
+        questionText: question.questionText || question.text || '',
+        type: question.type as 'multiple-choice' | 'true-false' | 'short-answer',
         options: question.options,
         explanation: question.explanation || '',
         marks: question.marks || 1,
@@ -306,7 +314,7 @@ export function QuestionFormModal({ isOpen, onClose, onSubmit, question }: Quest
             </div>
 
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={handleAddOption}
               className="w-full mt-4 border-dashed border-2 text-gray-600 hover:bg-gray-50"
@@ -337,7 +345,7 @@ export function QuestionFormModal({ isOpen, onClose, onSubmit, question }: Quest
         {/* Action Buttons */}
         <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={handleClose}
             disabled={isLoading}
             className="w-full sm:w-auto"

@@ -10,7 +10,7 @@ interface Question {
   _id: string;
   text: string;
   type: 'multiple-choice' | 'true-false' | 'short-answer';
-  options?: string[];
+  options?: (string | { text: string; _id?: string; isCorrect?: boolean })[];
 }
 
 interface TestData {

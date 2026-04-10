@@ -4,4 +4,4 @@
 
 export type { User, UserProfile } from '@/types/user';
 export type { ApiResponse, PaginatedResponse, ApiError } from '@/types/api';
-export type { OnlineTest, TestsResponse } from '@/types/test';
+export type { OnlineTest, TestsResponse, Question } from '@/types/test';

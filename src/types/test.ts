@@ -25,6 +25,23 @@ export interface OnlineTest {
   totalSlots?: number;
 }
 
+export interface Question {
+  _id?: string;
+  testId?: string;
+  text?: string;
+  questionText?: string;
+  type: 'multiple-choice' | 'true-false' | 'short-answer';
+  options: Array<{
+    text: string;
+    isCorrect: boolean;
+  }>;
+  correctAnswer?: string;
+  explanation?: string;
+  marks: number;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+}
+
 export interface TestsResponse {
   tests: OnlineTest[];
   total: number;

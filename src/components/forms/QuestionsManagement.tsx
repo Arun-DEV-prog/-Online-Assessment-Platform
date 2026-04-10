@@ -234,7 +234,7 @@ export function QuestionsManagement({ testId, onBack }: QuestionsManagementProps
       {/* Back Button */}
       {onBack && (
         <div className="flex justify-start pt-6 border-t">
-          <Button variant="outline" onClick={onBack}>
+          <Button variant="secondary" onClick={onBack}>
             ← Back to Dashboard
           </Button>
         </div>

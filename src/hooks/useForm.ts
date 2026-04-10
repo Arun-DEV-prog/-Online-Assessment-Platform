@@ -7,8 +7,8 @@ export function useForm<T extends Record<string, any>>(
   schema: ZodSchema,
   props?: Omit<UseFormProps<T>, 'resolver'>
 ): UseFormReturn<T> {
-  return useHookForm({
+  return useHookForm<T>({
     ...props,
-    resolver: zodResolver(schema),
-  });
+    resolver: zodResolver(schema as any) as any,
+  }) as unknown as UseFormReturn<T>;
 }
